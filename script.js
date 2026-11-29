@@ -895,6 +895,7 @@ console.log(
 );
       
 let matchingRoute = null;
+        matchingRoute = null;
   let bestMatchCount = 0;      
 const segments =
     splitRouteIntoSegments(
@@ -907,7 +908,15 @@ const segments =
     "Gespeicherte Routen: " +
     savedRoutes.length
 );
-        
+ console.log(
+    "Anzahl gespeicherter Routen:",
+    savedRoutes.length
+);
+
+console.log(
+    savedRoutes
+);
+        /*
 savedRoutes.forEach((savedRoute) => {
 
     const overlap =
@@ -1007,7 +1016,7 @@ console.log(
 );
 }
 });
-
+*/
 console.log(
     "Route erkannt:",
     matchingRoute !== null
