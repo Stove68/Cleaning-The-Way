@@ -803,7 +803,7 @@ debug(
         actionCounter++;
         
     status.innerText =
-    "Route wird berechnet";
+    "Bekannte Punkte werden erkannt";
         
         const routeDistance =
             getRouteLength(routePoints);
@@ -893,10 +893,7 @@ console.log(
     "Neue Punkte:",
     newPoints
 );
-      
-let matchingRoute = null;
-        matchingRoute = null;
-     
+  
 // const segments =
 //     splitRouteIntoSegments(
 //         routePoints
