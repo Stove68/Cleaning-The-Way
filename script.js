@@ -901,8 +901,8 @@ const segments =
     splitRouteIntoSegments(
         routePoints
     );
-     status.innerText =
-    "Segmente erzeugt";
+   // status.innerText =
+//     "Segmente erzeugt";
         
  debug(
     "Gespeicherte Routen: " +
@@ -1125,10 +1125,10 @@ alert(
 
 } else {
     
-const segments =
-    splitRouteIntoSegments(
-        routePoints
-    );
+// const segments =
+//     splitRouteIntoSegments(
+//         routePoints
+//     );
      
 savedRoutes.push({
 
