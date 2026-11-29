@@ -1016,7 +1016,7 @@ console.log(
 );
 }
 });
-*/
+/*
 console.log(
     "Route erkannt:",
     matchingRoute !== null
@@ -1035,7 +1035,7 @@ debug(
     "Route erkannt: " +
     (matchingRoute !== null)
 );
-
+*/
    debug(
     "Bekannte Punkte erkannt: " +
     updatedPoints
