@@ -1150,8 +1150,8 @@ savedRoutes.push({
     distance:
         routeDistance,
 
-    segments:
-        segments,
+  // segments:
+//     segments,
 
     route:
         [...routePoints]
