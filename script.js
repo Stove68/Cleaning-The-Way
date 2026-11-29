@@ -227,6 +227,7 @@ function comparePoints(pointsA, pointsB) {
 
     return matches >= 3;
 }
+
 function isSameSegment(
     segmentA,
     segmentB
@@ -279,6 +280,7 @@ console.log(
     );
 
 }
+
 function countMatchingSegments(
     segmentsA,
     segmentsB
@@ -343,6 +345,7 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
 
     return R * c;
 }
+
 function findKnownPoint(
     lat,
     lng
@@ -381,8 +384,8 @@ debug(
     }
 
     return result;
-
 }
+
 function countMatchingKnownPoints(routePoints) {
 
     let matches = 0;
@@ -408,6 +411,7 @@ debug(
 
     return matches;
 }
+
 function isNearRoute(routeA, routeB) {
 
     if (
@@ -994,13 +998,7 @@ localStorage.setItem(
     "tours",
     JSON.stringify(tours)
 );
-        console.log(
-    "Route Länge vor Speichern:",
-    matchingRoute
-        ? matchingRoute.route.length
-        : "neu"
-);
-        localStorage.setItem(
+localStorage.setItem(
     "savedRoutes",
     JSON.stringify(savedRoutes)
 );
