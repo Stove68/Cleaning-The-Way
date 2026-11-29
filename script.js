@@ -982,6 +982,13 @@ savedRoutes.forEach((savedRoute) => {
     "Punktquote:",
     pointMatches
 );
+    console.log(
+    "Prüfe Route:",
+    savedRoute.date,
+    savedRoute.time,
+    "Punkte:",
+    savedRoute.route.length
+);
  if (
     pointMatches > bestMatchCount
 ) {
