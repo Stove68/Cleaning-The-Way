@@ -896,12 +896,12 @@ console.log(
       
 let matchingRoute = null;
         matchingRoute = null;
-  let bestMatchCount = 0;      
-const segments =
-    splitRouteIntoSegments(
-        routePoints
-    );
-   // status.innerText =
+     
+// const segments =
+//     splitRouteIntoSegments(
+//         routePoints
+//     );
+// status.innerText =
 //     "Segmente erzeugt";
         
  debug(
