@@ -864,11 +864,7 @@ debug(
    debug(
     "Bekannte Punkte erkannt: " +
     updatedPoints
-);
- alert(
-    "matchingRoute = " +
-    (matchingRoute !== null)
-);       
+);   
 
 if (false) {
     alert(
