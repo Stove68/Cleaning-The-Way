@@ -694,6 +694,10 @@ console.log(
     getPointStatus(
         existingPoint.lastCheck
     );
+ console.log(
+    "Status:",
+    existingPoint.status
+);           
 console.log(
         "Bekannter Punkt aktualisiert:",
         existingPoint.cleanCount
