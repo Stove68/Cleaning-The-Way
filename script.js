@@ -693,6 +693,9 @@ debug(
 
                 cleanCount: 1,
 
+                firstSeen:
+                    new Date().toISOString(),
+
                 lastCheck:
                     new Date().toISOString(),
 
