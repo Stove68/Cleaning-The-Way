@@ -385,7 +385,28 @@ debug(
 
     return result;
 }
+function getPointStatus(lastCheck) {
 
+    const lastVisit =
+        new Date(lastCheck);
+
+    const today =
+        new Date();
+
+    const ageInDays =
+        (today - lastVisit) /
+        (1000 * 60 * 60 * 24);
+
+    if (ageInDays >= 365) {
+        return "gray";
+    }
+
+    if (ageInDays >= 182) {
+        return "orange";
+    }
+
+    return "green";
+}
 function countMatchingKnownPoints(routePoints) {
 
     let matches = 0;
@@ -670,7 +691,9 @@ console.log(
 );
 
             existingPoint.status =
-                "green";
+    getPointStatus(
+        existingPoint.lastCheck
+    );
 console.log(
         "Bekannter Punkt aktualisiert:",
         existingPoint.cleanCount
