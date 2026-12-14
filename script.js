@@ -722,7 +722,9 @@ debug(
                 lastCheck:
                     new Date().toISOString(),
 
-                status: "green"
+                status: getPointStatus(
+                    new Date().toISOString()
+)
 
             });
             
