@@ -208,6 +208,10 @@ if (ageInHours >= 24) {
 
 renderSavedRoutes();
 
+console.log(
+    "Bekannte Punkte:",
+    knownPoints.length
+);
 function comparePoints(pointsA, pointsB) {
     let matches = 0;
 
