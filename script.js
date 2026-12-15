@@ -207,6 +207,7 @@ if (ageInHours >= 24) {
 }
 
 renderSavedRoutes();
+renderKnownPoints();
 
 function renderKnownPoints() {
  alert(
