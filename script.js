@@ -209,7 +209,10 @@ if (ageInHours >= 24) {
 renderSavedRoutes();
 
 function renderKnownPoints() {
-    
+ alert(
+    "Punkte: " +
+    knownPoints.length
+);   
     console.log(
         "Punkte zeichnen:",
         knownPoints.length
