@@ -49,9 +49,15 @@ let knownPoints =
             "knownPoints"
         )
     ) || [];
-alert(
-    "Geladene knownPoints: " +
+
+console.log(
+    "knownPoints:",
     knownPoints.length
+);
+
+console.log(
+    "localStorage knownPoints:",
+    localStorage.getItem("knownPoints")
 );
 console.log(
     "Bekannte Punkte geladen:",
@@ -1048,6 +1054,10 @@ localStorage.setItem(
     "savedRoutes",
     JSON.stringify(savedRoutes)
 );
+  alert(
+    "Speichere Punkte: " +
+    knownPoints.length
+);      
  localStorage.setItem(
     "knownPoints",
     JSON.stringify(
