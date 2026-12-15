@@ -210,31 +210,13 @@ renderSavedRoutes();
 
 function renderKnownPoints() {
  alert(
-    "Punkte: " +
+ "knownPoints: " +
     knownPoints.length
 );   
-    console.log(
-        "Punkte zeichnen:",
-        knownPoints.length
-);
-    knownPoints.forEach((point) => {
-
-        L.circleMarker(
-            [point.lat, point.lng],
-            {
-                radius: 12,
-                color: "red",
-                fillColor: "red",
-                fillOpacity: 1
-            }
-        )
-        .addTo(map)
-        .bindPopup(
-        "Status: " + point.status
-)
-    });
+        return;
 
 }
+   
 renderKnownPoints();
 
 console.log(
@@ -1068,7 +1050,8 @@ localStorage.setItem(
     JSON.stringify(
         knownPoints
     )
-);      
+); 
+        renderKnownPoints();
         renderHistory();
         
         localStorage.setItem(
