@@ -218,6 +218,11 @@ if (ageInHours >= 24) {
 renderSavedRoutes();
 
 function renderKnownPoints() {
+    alert(
+    JSON.stringify(
+        knownPoints[0]
+    )
+);
 
     knownPoints.slice(0, 1).forEach((point) => {
 
