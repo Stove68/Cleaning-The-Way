@@ -209,19 +209,26 @@ if (ageInHours >= 24) {
 renderSavedRoutes();
 
 function renderKnownPoints() {
-
+    
+    console.log(
+        "Punkte zeichnen:",
+        knownPoints.length
+);
     knownPoints.forEach((point) => {
 
         L.circleMarker(
             [point.lat, point.lng],
             {
-                radius: 4,
+                radius: 12,
                 color: point.status,
                 fillColor: point.status,
                 fillOpacity: 1
             }
-        ).addTo(map);
-
+        )
+        .addTo(map)
+        .bindPopup(
+        "Status: " + point.status
+)
     });
 
 }
