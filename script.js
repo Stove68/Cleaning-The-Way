@@ -1,7 +1,4 @@
 const map = L.map("map").setView([51.1657, 10.4515], 6);
-alert(
-    "SCRIPT VERSION TEST"
-);
 
 L.tileLayer(
     "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -219,29 +216,6 @@ if (ageInHours >= 24) {
 }
 
 renderSavedRoutes();
-
-function renderKnownPoints() {
-    alert(
-    JSON.stringify(
-        knownPoints[0]
-    )
-);
-
-    knownPoints.slice(0, 1).forEach((point) => {
-
-        L.marker(
-            [point.lat, point.lng]
-        )
-        .addTo(map)
-        .bindPopup(
-            "Testpunkt"
-        );
-
-    });
-
-}
-   
-renderKnownPoints();
 
 console.log(
     "Bekannte Punkte:",
