@@ -220,8 +220,8 @@ function renderKnownPoints() {
             [point.lat, point.lng],
             {
                 radius: 12,
-                color: point.status,
-                fillColor: point.status,
+                color: "red",
+                fillColor: "red",
                 fillOpacity: 1
             }
         )
