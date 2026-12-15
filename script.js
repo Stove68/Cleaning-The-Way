@@ -1,4 +1,7 @@
 const map = L.map("map").setView([51.1657, 10.4515], 6);
+alert(
+    "SCRIPT VERSION TEST"
+);
 
 L.tileLayer(
     "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
