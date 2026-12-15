@@ -49,7 +49,10 @@ let knownPoints =
             "knownPoints"
         )
     ) || [];
-
+alert(
+    "Geladene knownPoints: " +
+    knownPoints.length
+);
 console.log(
     "Bekannte Punkte geladen:",
     knownPoints.length
