@@ -207,7 +207,6 @@ if (ageInHours >= 24) {
 }
 
 renderSavedRoutes();
-renderKnownPoints();
 
 function renderKnownPoints() {
  alert(
@@ -236,6 +235,8 @@ function renderKnownPoints() {
     });
 
 }
+renderKnownPoints();
+
 console.log(
     "Bekannte Punkte:",
     knownPoints.length
