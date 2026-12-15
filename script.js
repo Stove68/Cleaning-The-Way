@@ -218,11 +218,18 @@ if (ageInHours >= 24) {
 renderSavedRoutes();
 
 function renderKnownPoints() {
- alert(
- "knownPoints: " +
-    knownPoints.length
-);   
-        return;
+
+    knownPoints.slice(0, 1).forEach((point) => {
+
+        L.marker(
+            [point.lat, point.lng]
+        )
+        .addTo(map)
+        .bindPopup(
+            "Testpunkt"
+        );
+
+    });
 
 }
    
