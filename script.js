@@ -657,7 +657,13 @@ debug(
 
     watchId = null;
 }
-        alert("Stop erreicht");
+
+if (routeLine) {
+    map.removeLayer(routeLine);
+    routeLine = null;
+}
+
+alert("Stop erreicht");  
         
         status.innerText =
     "Stop bestätigt";
