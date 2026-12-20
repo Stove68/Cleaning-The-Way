@@ -359,44 +359,39 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
     return R * c;
 }
 
-function findKnownPoint(
-    lat,
-    lng
-) {
-debug(
-        "Suche Punkt..."
-    );
-    const result =
-        knownPoints.find(
-            (point) =>
+function findKnownPoint(lat, lng) {
 
-                calculateDistance(
-                    lat,
-                    lng,
-                    point.lat,
-                    point.lng
-                ) <= 0.03
+    let nearestPoint = null;
+    let shortestDistance = 0.03;
+
+    knownPoints.forEach((point) => {
+
+        const distance = calculateDistance(
+            lat,
+            lng,
+            point.lat,
+            point.lng
         );
 
-    if (result) {
+        if (distance <= shortestDistance) {
+            shortestDistance = distance;
+            nearestPoint = point;
+        }
 
+    });
+
+    if (nearestPoint) {
+        debug("Treffer gefunden");
         console.log(
-            "Treffer gefunden"
+            "Nächster Punkt gefunden:",
+            shortestDistance * 1000,
+            "Meter"
         );
-  debug(
-        "Treffer gefunden"
-    );
     } else {
-
-        console.log(
-            "Kein Treffer"
-        );
- debug(
-        "Kein Treffer"
-    );
+        debug("Kein Treffer");
     }
 
-    return result;
+    return nearestPoint;
 }
 function getPointStatus(lastCheck) {
 
