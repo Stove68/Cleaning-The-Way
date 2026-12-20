@@ -1050,10 +1050,6 @@ localStorage.setItem(
     "savedRoutes",
     JSON.stringify(savedRoutes)
 );
-  alert(
-    "Speichere Punkte: " +
-    knownPoints.length
-);      
  localStorage.setItem(
     "knownPoints",
     JSON.stringify(
