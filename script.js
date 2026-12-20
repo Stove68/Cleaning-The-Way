@@ -694,7 +694,13 @@ isTracking = false;
             );
 
         if (existingPoint) {
+            
+if (updatedPointIds.has(existingPoint.id)) {
+        return;
+    }
 
+    updatedPointIds.add(existingPoint.id);
+            
             existingPoint.lastCheck =
                 new Date().toISOString();
 
