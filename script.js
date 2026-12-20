@@ -606,7 +606,16 @@ document.getElementById(
                         }
                     }
 
-                    routePoints.push([lat, lng]);
+                   const existingPoint = findKnownPoint(lat, lng);
+
+if (existingPoint) {
+    routePoints.push([
+        existingPoint.lat,
+        existingPoint.lng
+    ]);
+} else {
+    routePoints.push([lat, lng]);
+}
 console.log(
     "RoutePoints:",
     routePoints.length
