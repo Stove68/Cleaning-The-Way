@@ -670,6 +670,8 @@ debug(
             getRouteLength(routePoints);
 let updatedPoints = 0;
 let newPoints = 0;
+        const updatedPointIds = new Set();
+
         totalDistance += routeDistance;
 tours.push({
 
