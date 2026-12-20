@@ -62,6 +62,7 @@ console.log(
 console.log(
     "Bekannte Punkte geladen:",
     knownPoints.length
+    );
     function checkPointDistances() {
 
     let under3 = 0;
