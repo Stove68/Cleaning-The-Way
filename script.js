@@ -63,66 +63,6 @@ console.log(
     "Bekannte Punkte geladen:",
     knownPoints.length
     );
-    function checkPointDistances() {
-
-    let under3 = 0;
-    let under5 = 0;
-    let under10 = 0;
-
-    let minDistance = Infinity;
-    let totalDistance = 0;
-    let checkedPoints = 0;
-
-    knownPoints.forEach((point, i) => {
-
-        let nearest = Infinity;
-
-        knownPoints.forEach((other, j) => {
-
-            if (i === j) return;
-
-            const distance = calculateDistance(
-                point.lat,
-                point.lng,
-                other.lat,
-                other.lng
-            ) * 1000;
-
-            if (distance < nearest) {
-                nearest = distance;
-            }
-
-        });
-
-        if (nearest === Infinity) return;
-
-        minDistance = Math.min(
-            minDistance,
-            nearest
-        );
-
-        totalDistance += nearest;
-        checkedPoints++;
-
-        if (nearest < 3) under3++;
-        if (nearest < 5) under5++;
-        if (nearest < 10) under10++;
-
-    });
-
-    alert(
-        "Punkte: " + knownPoints.length +
-        "\nKleinster Abstand: " +
-        minDistance.toFixed(1) + " m" +
-        "\nDurchschnitt: " +
-        (totalDistance / checkedPoints).toFixed(1) + " m" +
-        "\nUnter 3 m: " + under3 +
-        "\nUnter 5 m: " + under5 +
-        "\nUnter 10 m: " + under10
-    );
-}
-
-checkPointDistances();
 
 const status = document.getElementById("status");
 function debug(text) {
