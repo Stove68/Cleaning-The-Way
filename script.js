@@ -146,74 +146,78 @@ function renderHistory() {
 renderHistory();
 
 function renderSavedRoutes() {
-    
+
     savedRoutes.forEach((savedRoute) => {
 
         if (
-            savedRoute.route &&
-            savedRoute.route.length > 1
+            !savedRoute.route ||
+            savedRoute.route.length < 2
         ) {
-let routeColor = "green";
-
-if (savedRoute.isoDate) {
-
-    const routeDate =
-        new Date(savedRoute.isoDate);
-
-    const today =
-        new Date();
-
-   const ageInMinutes = Math.floor(
-    (today - routeDate) / 60000
-);
-
-const ageInHours = Math.floor(
-    (today - routeDate) / 3600000
-);
-
-if (ageInHours >= 24) {
-
-    routeColor = "gray";
-
-} else if (ageInMinutes >= 30) {
-
-    routeColor = "orange";
-
-} else {
-
-    routeColor = "green";
-    }
-}
-            
-          L.polyline(
-    savedRoute.route,
-    {
-        color: routeColor,
-        weight: 4
-    }
-)
-            .addTo(map)
-            .bindPopup(
-
-                "Letzte Reinigung: " +
-                savedRoute.date +
-
-                "<br>Sammler: " +
-                savedRoute.collector +
-
-                "<br>Strecke: " +
-                savedRoute.distance.toFixed(2) +
-                " km" +
-
-                "<br>Pflegehäufigkeit: " +
-
-                (savedRoute.cleanCount || 1) +
-                
-               "<br>Uhrzeit: " +
-                (savedRoute.time || "-")
-            );
+            return;
         }
+
+        for (
+            let i = 0;
+            i < savedRoute.route.length - 1;
+            i++
+        ) {
+
+            const start = savedRoute.route[i];
+            const end = savedRoute.route[i + 1];
+
+            const startPoint = findKnownPoint(
+                start[0],
+                start[1]
+            );
+
+            const endPoint = findKnownPoint(
+                end[0],
+                end[1]
+            );
+
+            // Farbe anhand der gespeicherten Punkte
+            let lineColor = "gray";
+
+            if (startPoint && endPoint) {
+
+                const startStatus = getPointStatus(
+                    startPoint.lastCheck
+                );
+
+                const endStatus = getPointStatus(
+                    endPoint.lastCheck
+                );
+
+                if (
+                    startStatus === "green" &&
+                    endStatus === "green"
+                ) {
+                    lineColor = "green";
+
+                } else if (
+                    startStatus === "gray" ||
+                    endStatus === "gray"
+                ) {
+                    lineColor = "gray";
+
+                } else {
+                    lineColor = "orange";
+                }
+            }
+
+            L.polyline(
+                [start, end],
+                {
+                    color: lineColor,
+                    weight: 4
+                }
+            )
+            .addTo(map);
+
+        }
+
     });
+
 }
 
 renderSavedRoutes();
