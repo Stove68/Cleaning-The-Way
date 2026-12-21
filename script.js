@@ -147,7 +147,7 @@ renderHistory();
 
 function renderSavedRoutes() {
 
-    const knownNetwork = [];
+    const drawnSegments = [];
 
     savedRoutes.forEach((savedRoute, routeIndex) => {
 
@@ -158,72 +158,138 @@ function renderSavedRoutes() {
             return;
         }
 
-        const route = savedRoute.route;
-        let newLine = [];
+        for (
+            let i = 0;
+            i < savedRoute.route.length - 1;
+            i++
+        ) {
 
-        for (let i = 0; i < route.length; i++) {
+            const start = savedRoute.route[i];
+            const end = savedRoute.route[i + 1];
 
-            const point = route[i];
+            const middle = [
+                (start[0] + end[0]) / 2,
+                (start[1] + end[1]) / 2
+            ];
 
-            let isKnown = false;
+            let alreadyDrawn = false;
 
             if (routeIndex > 0) {
 
-                isKnown = knownNetwork.some(
-                    (networkPoint) => {
+                alreadyDrawn = drawnSegments.some(
+                    (segment) => {
 
-                        return calculateDistance(
-                            point[0],
-                            point[1],
-                            networkPoint[0],
-                            networkPoint[1]
-                        ) <= 0.005;
+                        const segmentMiddle = [
+                            (segment.start[0] +
+                             segment.end[0]) / 2,
+                            (segment.start[1] +
+                             segment.end[1]) / 2
+                        ];
 
+                        const distance =
+                            calculateDistance(
+                                middle[0],
+                                middle[1],
+                                segmentMiddle[0],
+                                segmentMiddle[1]
+                            );
+
+                        const directionA = Math.atan2(
+                            end[1] - start[1],
+                            end[0] - start[0]
+                        );
+
+                        const directionB = Math.atan2(
+                            segment.end[1] -
+                            segment.start[1],
+                            segment.end[0] -
+                            segment.start[0]
+                        );
+
+                        const difference = Math.abs(
+                            Math.atan2(
+                                Math.sin(
+                                    directionA - directionB
+                                ),
+                                Math.cos(
+                                    directionA - directionB
+                                )
+                            )
+                        );
+
+                        const sameDirection =
+                            difference < Math.PI / 6 ||
+                            difference > 5 * Math.PI / 6;
+
+                        return (
+                            distance <= 0.005 &&
+                            sameDirection
+                        );
                     }
                 );
             }
 
-            if (!isKnown || routeIndex === 0) {
-
-                newLine.push(point);
-
-                knownNetwork.push(point);
-
-            } else {
-
-                if (newLine.length > 1) {
-
-                    L.polyline(
-                        newLine,
-                        {
-                            color: "green",
-                            weight: 4
-                        }
-                    ).addTo(map);
-
-                }
-
-                newLine = [];
+            if (alreadyDrawn) {
+                continue;
             }
 
-        }
+            const startPoint = findKnownPoint(
+                start[0],
+                start[1]
+            );
 
-        if (newLine.length > 1) {
+            const endPoint = findKnownPoint(
+                end[0],
+                end[1]
+            );
+
+            let lineColor = "gray";
+
+            if (startPoint && endPoint) {
+
+                const startStatus = getPointStatus(
+                    startPoint.lastCheck
+                );
+
+                const endStatus = getPointStatus(
+                    endPoint.lastCheck
+                );
+
+                if (
+                    startStatus === "green" &&
+                    endStatus === "green"
+                ) {
+                    lineColor = "green";
+
+                } else if (
+                    startStatus === "gray" ||
+                    endStatus === "gray"
+                ) {
+                    lineColor = "gray";
+
+                } else {
+                    lineColor = "orange";
+                }
+            }
 
             L.polyline(
-                newLine,
+                [start, end],
                 {
-                    color: "green",
+                    color: lineColor,
                     weight: 4
                 }
             ).addTo(map);
+
+            drawnSegments.push({
+                start: start,
+                end: end
+            });
 
         }
 
     });
 
 }
-
 renderSavedRoutes();
 
 console.log(
