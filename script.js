@@ -470,21 +470,17 @@ function findKnownPoint(lat, lng) {
 }
 function getPointStatus(lastCheck) {
 
-    const lastVisit =
-        new Date(lastCheck);
+    const lastVisit = new Date(lastCheck);
+    const today = new Date();
 
-    const today =
-        new Date();
+    const ageInMinutes =
+        (today - lastVisit) / (1000 * 60);
 
-    const ageInDays =
-        (today - lastVisit) /
-        (1000 * 60 * 60 * 24);
-
-    if (ageInDays >= 365) {
+    if (ageInMinutes >= 10) {
         return "gray";
     }
 
-    if (ageInDays >= 182) {
+    if (ageInMinutes >= 5) {
         return "orange";
     }
 
