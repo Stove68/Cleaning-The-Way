@@ -149,7 +149,7 @@ function renderSavedRoutes() {
 
     const drawnSegments = [];
 
-    savedRoutes.forEach((savedRoute) => {
+    savedRoutes.forEach((savedRoute, routeIndex) => {
 
         if (
             !savedRoute.route ||
@@ -167,65 +167,71 @@ function renderSavedRoutes() {
             const start = savedRoute.route[i];
             const end = savedRoute.route[i + 1];
 
-            const alreadyDrawn = drawnSegments.some(
-                (segment) => {
+            const middle = [
+                (start[0] + end[0]) / 2,
+                (start[1] + end[1]) / 2
+            ];
 
-                    const sameDirection =
-                        calculateDistance(
-                            start[0], start[1],
-                            segment.start[0],
-                            segment.start[1]
-                        ) <= 0.005 &&
-                        calculateDistance(
-                            end[0], end[1],
-                            segment.end[0],
-                            segment.end[1]
-                      ) <= 0.005;
+            let alreadyDrawn = false;
 
-                    const reverseDirection =
-                        calculateDistance(
-                            start[0], start[1],
-                            segment.end[0],
-                            segment.end[1]
-                        ) <= 0.005 &&
-                        calculateDistance(
-                            end[0], end[1],
-                            segment.start[0],
-                            segment.start[1]
-                       ) <= 0.005;
+            if (routeIndex > 0) {
 
-                    const directionA = Math.atan2(
-    end[1] - start[1],
-    end[0] - start[0]
-);
+                alreadyDrawn = drawnSegments.some(
+                    (segment) => {
 
-const directionB = Math.atan2(
-    segment.end[1] - segment.start[1],
-    segment.end[0] - segment.start[0]
-);
+                        const segmentMiddle = [
+                            (segment.start[0] +
+                             segment.end[0]) / 2,
+                            (segment.start[1] +
+                             segment.end[1]) / 2
+                        ];
 
-const angleDifference = Math.abs(
-    Math.atan2(
-        Math.sin(directionA - directionB),
-        Math.cos(directionA - directionB)
-    )
-);
+                        const distance =
+                            calculateDistance(
+                                middle[0],
+                                middle[1],
+                                segmentMiddle[0],
+                                segmentMiddle[1]
+                            );
 
-const sameAlignment =
-    angleDifference < Math.PI / 6 ||
-    angleDifference > 5 * Math.PI / 6;
+                        const directionA = Math.atan2(
+                            end[1] - start[1],
+                            end[0] - start[0]
+                        );
 
-return (
-    sameDirection ||
-    reverseDirection
-) && sameAlignment;
-                }
-            );
+                        const directionB = Math.atan2(
+                            segment.end[1] -
+                            segment.start[1],
+                            segment.end[0] -
+                            segment.start[0]
+                        );
 
-           // TEST: Alle Linienabschnitte anzeigen
-// if (alreadyDrawn) {
-//     continue;
-// }
+                        const difference = Math.abs(
+                            Math.atan2(
+                                Math.sin(
+                                    directionA - directionB
+                                ),
+                                Math.cos(
+                                    directionA - directionB
+                                )
+                            )
+                        );
+
+                        const sameDirection =
+                            difference < Math.PI / 6 ||
+                            difference > 5 * Math.PI / 6;
+
+                        return (
+                            distance <= 0.005 &&
+                            sameDirection
+                        );
+                    }
+                );
+            }
+
+            if (alreadyDrawn) {
+                continue;
+            }
 
             const startPoint = findKnownPoint(
                 start[0],
