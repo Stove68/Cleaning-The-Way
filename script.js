@@ -386,7 +386,7 @@ function findKnownPoint(lat, lng) {
     });
 
     if (nearestPoint) {
-        debug("Treffer gefunden");
+        // debug("Treffer gefunden");
         console.log(
             "Nächster Punkt gefunden:",
             shortestDistance * 1000,
