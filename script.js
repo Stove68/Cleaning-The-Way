@@ -194,8 +194,31 @@ function renderSavedRoutes() {
                             segment.start[1]
                        ) <= 0.005;
 
-                    return sameDirection ||
-                        reverseDirection;
+                    const directionA = Math.atan2(
+    end[1] - start[1],
+    end[0] - start[0]
+);
+
+const directionB = Math.atan2(
+    segment.end[1] - segment.start[1],
+    segment.end[0] - segment.start[0]
+);
+
+const angleDifference = Math.abs(
+    Math.atan2(
+        Math.sin(directionA - directionB),
+        Math.cos(directionA - directionB)
+    )
+);
+
+const sameAlignment =
+    angleDifference < Math.PI / 6 ||
+    angleDifference > 5 * Math.PI / 6;
+
+return (
+    sameDirection ||
+    reverseDirection
+) && sameAlignment;
                 }
             );
 
