@@ -175,24 +175,24 @@ function renderSavedRoutes() {
                             start[0], start[1],
                             segment.start[0],
                             segment.start[1]
-                        ) <= 0.01 &&
+                        ) <= 0.005 &&
                         calculateDistance(
                             end[0], end[1],
                             segment.end[0],
                             segment.end[1]
-                        ) <= 0.01;
+                      ) <= 0.005;
 
                     const reverseDirection =
                         calculateDistance(
                             start[0], start[1],
                             segment.end[0],
                             segment.end[1]
-                        ) <= 0.01 &&
+                        ) <= 0.005 &&
                         calculateDistance(
                             end[0], end[1],
                             segment.start[0],
                             segment.start[1]
-                        ) <= 0.01;
+                       ) <= 0.005;
 
                     return sameDirection ||
                         reverseDirection;
