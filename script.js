@@ -222,9 +222,10 @@ return (
                 }
             );
 
-            if (alreadyDrawn) {
-                continue;
-            }
+           // TEST: Alle Linienabschnitte anzeigen
+// if (alreadyDrawn) {
+//     continue;
+// }
 
             const startPoint = findKnownPoint(
                 start[0],
