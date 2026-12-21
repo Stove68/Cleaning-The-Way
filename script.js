@@ -147,6 +147,8 @@ renderHistory();
 
 function renderSavedRoutes() {
 
+    const drawnSegments = [];
+
     savedRoutes.forEach((savedRoute) => {
 
         if (
@@ -165,6 +167,42 @@ function renderSavedRoutes() {
             const start = savedRoute.route[i];
             const end = savedRoute.route[i + 1];
 
+            const alreadyDrawn = drawnSegments.some(
+                (segment) => {
+
+                    const sameDirection =
+                        calculateDistance(
+                            start[0], start[1],
+                            segment.start[0],
+                            segment.start[1]
+                        ) <= 0.01 &&
+                        calculateDistance(
+                            end[0], end[1],
+                            segment.end[0],
+                            segment.end[1]
+                        ) <= 0.01;
+
+                    const reverseDirection =
+                        calculateDistance(
+                            start[0], start[1],
+                            segment.end[0],
+                            segment.end[1]
+                        ) <= 0.01 &&
+                        calculateDistance(
+                            end[0], end[1],
+                            segment.start[0],
+                            segment.start[1]
+                        ) <= 0.01;
+
+                    return sameDirection ||
+                        reverseDirection;
+                }
+            );
+
+            if (alreadyDrawn) {
+                continue;
+            }
+
             const startPoint = findKnownPoint(
                 start[0],
                 start[1]
@@ -175,7 +213,6 @@ function renderSavedRoutes() {
                 end[1]
             );
 
-            // Farbe anhand der gespeicherten Punkte
             let lineColor = "gray";
 
             if (startPoint && endPoint) {
@@ -211,15 +248,18 @@ function renderSavedRoutes() {
                     color: lineColor,
                     weight: 4
                 }
-            )
-            .addTo(map);
+            ).addTo(map);
+
+            drawnSegments.push({
+                start: start,
+                end: end
+            });
 
         }
 
     });
 
 }
-
 renderSavedRoutes();
 
 console.log(
