@@ -189,7 +189,15 @@ drawnConnections.add(connectionKey);
                 end[0],
                 end[1]
             );
+            
+if (startPoint && endPoint) {
 
+    const pointConnectionKey = [
+        startPoint.id,
+        endPoint.id
+    ].sort((a, b) => a - b).join("_");
+
+}
             let lineColor = "gray";
 
             if (startPoint && endPoint) {
