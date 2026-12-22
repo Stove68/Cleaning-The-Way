@@ -229,9 +229,10 @@ function renderSavedRoutes() {
                 );
             }
 
-            if (alreadyDrawn) {
-                continue;
-            }
+           if (alreadyDrawn) {
+    // Testweise keine Abschnitte überspringen
+}
+
 
             const startPoint = findKnownPoint(
                 start[0],
