@@ -721,7 +721,10 @@ tours.push({
    
 });
 isTracking = false; 
-
+        
+        let consecutiveNewPoints = 0;
+        let pendingNewPoints = [];
+        
  routePoints.forEach(
     ([lat, lng]) => {
 
@@ -732,6 +735,9 @@ isTracking = false;
             );
 
         if (existingPoint) {
+            
+consecutiveNewPoints = 0;
+pendingNewPoints = [];
             
 if (updatedPointIds.has(existingPoint.id)) {
         return;
@@ -765,39 +771,40 @@ debug(
     "Aktualisiert: " +
     updatedPoints
 );
-        } else {
+     } else {
 
-            knownPoints.push({
+    consecutiveNewPoints++;
 
-                id: Date.now() +
-                    Math.random(),
+    pendingNewPoints.push([lat, lng]);
 
-                lat: lat,
+    if (consecutiveNewPoints >= 3) {
 
-                lng: lng,
+        pendingNewPoints.forEach(
+            ([newLat, newLng]) => {
 
-                cleanCount: 1,
+                const newPoint = {
+                    id: Date.now() + Math.random(),
+                    lat: newLat,
+                    lng: newLng,
+                    cleanCount: 1,
+                    firstSeen: new Date().toISOString(),
+                    lastCheck: new Date().toISOString(),
+                    status: getPointStatus(
+                        new Date().toISOString()
+                    )
+                };
 
-                firstSeen:
-                    new Date().toISOString(),
+                knownPoints.push(newPoint);
 
-                lastCheck:
-                    new Date().toISOString(),
+                newPoints++;
+            }
+        );
 
-                status: getPointStatus(
-                    new Date().toISOString()
-)
+        pendingNewPoints = [];
+        consecutiveNewPoints = 0;
+    }
 
-            });
-            
- console.log(
-        "Neuer Punkt angelegt:",
-        lat,
-        lng
-    );
-            newPoints++;
-
-        }
+}
 
     }
 );
