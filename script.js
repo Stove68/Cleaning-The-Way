@@ -147,8 +147,6 @@ renderHistory();
 
 function renderSavedRoutes() {
 
-    const drawnConnections = new Set();
-
     savedRoutes.forEach((savedRoute) => {
 
         if (
@@ -177,57 +175,37 @@ function renderSavedRoutes() {
                 end[1]
             );
 
-            // Nur Verbindungen zwischen bekannten Punkten
-            if (!startPoint || !endPoint) {
-                continue;
-            }
+            let lineColor = "gray";
 
-            // Keine Verbindung eines Punktes mit sich selbst
-            if (startPoint.id === endPoint.id) {
-                continue;
-            }
+            if (startPoint && endPoint) {
 
-            // Verbindung unabhängig von der Laufrichtung erkennen
-            const connectionKey = [
-                startPoint.id,
-                endPoint.id
-            ].sort((a, b) => a - b).join("_");
+                const startStatus = getPointStatus(
+                    startPoint.lastCheck
+                );
 
-            // Bereits gezeichnete Verbindung überspringen
-            if (drawnConnections.has(connectionKey)) {
-                continue;
-            }
+                const endStatus = getPointStatus(
+                    endPoint.lastCheck
+                );
 
-            drawnConnections.add(connectionKey);
+                if (
+                    startStatus === "green" &&
+                    endStatus === "green"
+                ) {
+                    lineColor = "green";
 
-            const startStatus = getPointStatus(
-                startPoint.lastCheck
-            );
+                } else if (
+                    startStatus === "gray" ||
+                    endStatus === "gray"
+                ) {
+                    lineColor = "gray";
 
-            const endStatus = getPointStatus(
-                endPoint.lastCheck
-            );
-
-            let lineColor = "orange";
-
-            if (
-                startStatus === "green" &&
-                endStatus === "green"
-            ) {
-                lineColor = "green";
-
-            } else if (
-                startStatus === "gray" ||
-                endStatus === "gray"
-            ) {
-                lineColor = "gray";
+                } else {
+                    lineColor = "orange";
+                }
             }
 
             L.polyline(
-                [
-                    [startPoint.lat, startPoint.lng],
-                    [endPoint.lat, endPoint.lng]
-                ],
+                [start, end],
                 {
                     color: lineColor,
                     weight: 4
