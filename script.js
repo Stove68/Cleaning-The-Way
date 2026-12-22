@@ -146,7 +146,9 @@ function renderHistory() {
 renderHistory();
 
 function renderSavedRoutes() {
-
+    
+const drawnConnections = new Set();
+    
     savedRoutes.forEach((savedRoute) => {
 
         if (
