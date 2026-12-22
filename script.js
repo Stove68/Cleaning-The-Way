@@ -166,7 +166,20 @@ const drawnConnections = new Set();
 
             const start = savedRoute.route[i];
             const end = savedRoute.route[i + 1];
+            
+// Verbindung unabhängig von der Laufrichtung erkennen
+const connectionKey = [
+    start.join(","),
+    end.join(",")
+].sort().join("|");
 
+// Exakt gleiche Verbindung nur einmal zeichnen
+if (drawnConnections.has(connectionKey)) {
+    continue;
+}
+
+drawnConnections.add(connectionKey);
+            
             const startPoint = findKnownPoint(
                 start[0],
                 start[1]
