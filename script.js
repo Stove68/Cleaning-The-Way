@@ -190,13 +190,21 @@ drawnConnections.add(connectionKey);
                 end[1]
             );
             
-if (startPoint && endPoint) {
+let pointConnectionKey = null;
 
-    const pointConnectionKey = [
+if (
+    startPoint &&
+    endPoint &&
+    startPoint.id !== endPoint.id
+) {
+    pointConnectionKey = [
         startPoint.id,
         endPoint.id
     ].sort((a, b) => a - b).join("_");
-
+}
+if (pointConnectionKey) {
+    window.knownConnectionCount =
+        (window.knownConnectionCount || 0) + 1;
 }
             let lineColor = "gray";
 
@@ -238,6 +246,11 @@ if (startPoint && endPoint) {
         }
 
     });
+    
+ alert(
+        "Erkannte Punktverbindungen: " +
+        (window.knownConnectionCount || 0)
+    );
 
 }
 renderSavedRoutes();
