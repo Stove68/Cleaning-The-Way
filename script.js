@@ -438,7 +438,7 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
 function findKnownPoint(lat, lng) {
 
     let nearestPoint = null;
-    let shortestDistance = 0.03;
+    let shortestDistance = 0.01;
 
     knownPoints.forEach((point) => {
 
