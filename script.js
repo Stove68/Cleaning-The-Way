@@ -194,9 +194,9 @@ let pointConnectionKey = null;
 
 if (
     startPoint &&
-    endPoint &&
-    startPoint.id !== endPoint.id
-) {
+    endPoint
+)
+ {
     pointConnectionKey = [
         startPoint.id,
         endPoint.id
