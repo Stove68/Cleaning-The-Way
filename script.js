@@ -248,6 +248,7 @@ if (pointConnectionKey) {
     });
     
  alert(
+     "TESTVERSION 2\n" +
         "Erkannte Punktverbindungen: " +
         (window.knownConnectionCount || 0)
     );
