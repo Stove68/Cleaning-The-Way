@@ -411,8 +411,6 @@ function findKnownPoint(lat, lng) {
             shortestDistance * 1000,
             "Meter"
         );
-    } else {
-        debug("Kein Treffer");
     }
 
     return nearestPoint;
