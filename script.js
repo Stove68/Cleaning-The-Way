@@ -148,7 +148,6 @@ renderHistory();
 function renderSavedRoutes() {
     
 const drawnConnections = new Set();
-const drawnPointConnections = new Set();
     
     savedRoutes.forEach((savedRoute) => {
 
@@ -237,13 +236,20 @@ if (pointConnectionKey) {
                 }
             }
 
-            L.polyline(
-                [start, end],
-                {
-                    color: lineColor,
-                    weight: 4
-                }
-            ).addTo(map);
+           L.polyline(
+    [
+        startPoint
+            ? [startPoint.lat, startPoint.lng]
+            : start,
+        endPoint
+            ? [endPoint.lat, endPoint.lng]
+            : end
+    ],
+    {
+        color: lineColor,
+        weight: 4
+    }
+).addTo(map);
 
         }
 
