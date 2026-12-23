@@ -148,6 +148,7 @@ renderHistory();
 function renderSavedRoutes() {
     
 const drawnConnections = new Set();
+const drawnPointConnections = new Set();
     
     savedRoutes.forEach((savedRoute) => {
 
