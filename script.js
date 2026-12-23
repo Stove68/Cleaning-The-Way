@@ -204,15 +204,16 @@ if (
     ].sort((a, b) => a - b).join("_");
 }
 if (pointConnectionKey) {
-    if (drawnConnections.has(pointConnectionKey)) {
+    if (drawnPointConnections.has(pointConnectionKey)) {
         continue;
     }
 
-    drawnConnections.add(pointConnectionKey);
+    drawnPointConnections.add(pointConnectionKey);
 
     window.knownConnectionCount =
         (window.knownConnectionCount || 0) + 1;
 }
+
             let lineColor = "gray";
 
             if (startPoint && endPoint) {
