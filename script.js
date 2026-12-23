@@ -203,6 +203,12 @@ if (
     ].sort((a, b) => a - b).join("_");
 }
 if (pointConnectionKey) {
+    if (drawnConnections.has(pointConnectionKey)) {
+        continue;
+    }
+
+    drawnConnections.add(pointConnectionKey);
+
     window.knownConnectionCount =
         (window.knownConnectionCount || 0) + 1;
 }
