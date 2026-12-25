@@ -1193,7 +1193,9 @@ document
                         localStorage.removeItem(
                 "savedRoutes"
             );
-
+            localStorage.removeItem(
+            "knownPoints"
+            );
             localStorage.removeItem(
                 "tours"
             );
