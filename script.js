@@ -603,36 +603,47 @@ function smoothRoute(points) {
 
     return smoothed;
 }
-function roundRouteCorners(points) {
+function roundRouteCorners(prev, start, end, next) {
 
-    if (points.length < 3) {
-        return points;
+    if (!prev || !next) {
+        return [start, end];
     }
 
-    const rounded = [points[0]];
+    const result = [start];
 
-    for (let i = 0; i < points.length - 1; i++) {
+    const steps = 6;
 
-        const a = points[i];
-        const b = points[i + 1];
+    for (let i = 1; i < steps; i++) {
 
-        const q = [
-            0.75 * a[0] + 0.25 * b[0],
-            0.75 * a[1] + 0.25 * b[1]
-        ];
+        const t = i / steps;
 
-        const r = [
-            0.25 * a[0] + 0.75 * b[0],
-            0.25 * a[1] + 0.75 * b[1]
-        ];
+        const t2 = t * t;
+        const t3 = t2 * t;
 
-        rounded.push(q);
-        rounded.push(r);
+        const lat = 0.5 * (
+            2 * start[0] +
+            (-prev[0] + end[0]) * t +
+            (2 * prev[0] - 5 * start[0] +
+             4 * end[0] - next[0]) * t2 +
+            (-prev[0] + 3 * start[0] -
+             3 * end[0] + next[0]) * t3
+        );
+
+        const lng = 0.5 * (
+            2 * start[1] +
+            (-prev[1] + end[1]) * t +
+            (2 * prev[1] - 5 * start[1] +
+             4 * end[1] - next[1]) * t2 +
+            (-prev[1] + 3 * start[1] -
+             3 * end[1] + next[1]) * t3
+        );
+
+        result.push([lat, lng]);
     }
 
-    rounded.push(points[points.length - 1]);
+    result.push(end);
 
-    return rounded;
+    return result;
 }
 navigator.geolocation.getCurrentPosition(
 
