@@ -575,12 +575,14 @@ function smoothRoute(points) {
         let smoothing = 0;
 
         if (angle < 15) {
-            smoothing = 0.25;
-        } else if (angle < 45) {
-            smoothing = 0.15;
-        } else {
-            smoothing = 0;
-        }
+    smoothing = 0.25;
+} else if (angle < 45) {
+    smoothing = 0.15;
+} else if (angle < 100) {
+    smoothing = 0.10;
+} else {
+    smoothing = 0;
+}
 
         const averageLat =
             (prev[0] + next[0]) / 2;
