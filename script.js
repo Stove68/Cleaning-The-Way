@@ -724,7 +724,7 @@ document.getElementById(
                             return;
                         }
 
-                        if (jumpDistance < 0.003) {
+                        if (jumpDistance < 0.002) {
                             return;
                         }
                     }
