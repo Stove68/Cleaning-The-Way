@@ -542,26 +542,62 @@ function smoothRoute(points) {
 
     for (let i = 1; i < points.length - 1; i++) {
 
-        const lat =
-            (
-                points[i - 1][0] +
-                points[i][0] +
-                points[i + 1][0]
-            ) / 3;
+        const prev = points[i - 1];
+        const curr = points[i];
+        const next = points[i + 1];
 
-        const lng =
-            (
-                points[i - 1][1] +
-                points[i][1] +
-                points[i + 1][1]
-            ) / 3;
+        const latScale = 111320;
+        const lngScale =
+            111320 * Math.cos(curr[0] * Math.PI / 180);
 
-        smoothed.push([lat, lng]);
+        const ax = (curr[1] - prev[1]) * lngScale;
+        const ay = (curr[0] - prev[0]) * latScale;
+
+        const bx = (next[1] - curr[1]) * lngScale;
+        const by = (next[0] - curr[0]) * latScale;
+
+        const lengthA = Math.hypot(ax, ay);
+        const lengthB = Math.hypot(bx, by);
+
+        if (lengthA < 0.1 || lengthB < 0.1) {
+            smoothed.push(curr);
+            continue;
+        }
+
+        const dot =
+            (ax * bx + ay * by) /
+            (lengthA * lengthB);
+
+        const angle =
+            Math.acos(Math.max(-1, Math.min(1, dot))) *
+            180 / Math.PI;
+
+        let smoothing = 0;
+
+        if (angle < 15) {
+            smoothing = 0.25;
+        } else if (angle < 45) {
+            smoothing = 0.15;
+        } else {
+            smoothing = 0;
+        }
+
+        const averageLat =
+            (prev[0] + next[0]) / 2;
+
+        const averageLng =
+            (prev[1] + next[1]) / 2;
+
+        smoothed.push([
+            curr[0] * (1 - smoothing) +
+            averageLat * smoothing,
+
+            curr[1] * (1 - smoothing) +
+            averageLng * smoothing
+        ]);
     }
 
-    smoothed.push(
-        points[points.length - 1]
-    );
+    smoothed.push(points[points.length - 1]);
 
     return smoothed;
 }
