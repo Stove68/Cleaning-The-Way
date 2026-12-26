@@ -246,11 +246,15 @@ if (pointConnectionKey) {
                 }
             }
 
-          L.polyline(
-    [
-        smoothedPoints[i],
-        smoothedPoints[i + 1]
-    ],
+         const curvePoints = roundRouteCorners(
+    smoothedPoints[i - 1] || smoothedPoints[i],
+    smoothedPoints[i],
+    smoothedPoints[i + 1],
+    smoothedPoints[i + 2] || smoothedPoints[i + 1]
+);
+
+L.polyline(
+    curvePoints,
     {
         color: lineColor,
         weight: 4
