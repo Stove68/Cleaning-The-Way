@@ -613,7 +613,7 @@ document.getElementById(
                     const accuracy =
                         position.coords.accuracy;
 
-                    if (accuracy > 20) {
+                    if (accuracy > 10) {
                         return;
                     }
 
