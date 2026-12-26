@@ -603,6 +603,37 @@ function smoothRoute(points) {
 
     return smoothed;
 }
+function roundRouteCorners(points) {
+
+    if (points.length < 3) {
+        return points;
+    }
+
+    const rounded = [points[0]];
+
+    for (let i = 0; i < points.length - 1; i++) {
+
+        const a = points[i];
+        const b = points[i + 1];
+
+        const q = [
+            0.75 * a[0] + 0.25 * b[0],
+            0.75 * a[1] + 0.25 * b[1]
+        ];
+
+        const r = [
+            0.25 * a[0] + 0.75 * b[0],
+            0.25 * a[1] + 0.75 * b[1]
+        ];
+
+        rounded.push(q);
+        rounded.push(r);
+    }
+
+    rounded.push(points[points.length - 1]);
+
+    return rounded;
+}
 navigator.geolocation.getCurrentPosition(
 
     (position) => {
