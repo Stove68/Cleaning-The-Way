@@ -1104,7 +1104,6 @@ localStorage.setItem(
         knownPoints
     )
 ); 
-        renderKnownPoints();
         renderSavedRoutes();
         renderHistory();
         
