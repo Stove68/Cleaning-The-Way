@@ -157,7 +157,17 @@ const drawnConnections = new Set();
         ) {
             return;
         }
+        
+        const displayPoints = savedRoute.route.map(([lat, lng]) => {
+            const known = findKnownPoint(lat, lng);
 
+            return known
+                ? [known.lat, known.lng]
+                : [lat, lng];
+        });
+
+        const smoothedPoints = smoothRoute(displayPoints);
+        
         for (
             let i = 0;
             i < savedRoute.route.length - 1;
@@ -236,14 +246,10 @@ if (pointConnectionKey) {
                 }
             }
 
-           L.polyline(
+          L.polyline(
     [
-        startPoint
-            ? [startPoint.lat, startPoint.lng]
-            : start,
-        endPoint
-            ? [endPoint.lat, endPoint.lng]
-            : end
+        smoothedPoints[i],
+        smoothedPoints[i + 1]
     ],
     {
         color: lineColor,
