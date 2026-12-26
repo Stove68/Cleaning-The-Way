@@ -612,10 +612,8 @@ navigator.geolocation.getCurrentPosition(
 
         map.setView([lat, lng], 16);
 
-        currentMarker = L.marker([lat, lng])
-            .addTo(map)
-            .bindPopup("Mein Standort")
-            .openPopup();
+       currentMarker = L.marker([lat, lng])
+    .addTo(map);
     }
 );
 
