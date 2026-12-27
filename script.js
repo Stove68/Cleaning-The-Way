@@ -1,3 +1,27 @@
+// CleaningTheWay: Supabase-Verbindungstest
+async function testPointsConnection() {
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "cleaningtheway-points",
+            {
+                body: { action: "status" }
+            }
+        );
+
+        if (error) {
+            console.error("Points-Verbindung fehlgeschlagen:", error);
+            alert("Supabase-Verbindung fehlgeschlagen.");
+            return;
+        }
+
+        console.log("Points-Verbindung:", data);
+        alert("Supabase Points: " + data.message);
+
+    } catch (error) {
+        console.error("Verbindungsfehler:", error);
+        alert("Supabase-Verbindungsfehler.");
+    }
+}
 const map = L.map("map").setView([51.1657, 10.4515], 6);
 
 L.tileLayer(
