@@ -22,7 +22,7 @@ async function testPointsConnection() {
         alert("Supabase-Verbindungsfehler.");
     }
 }
-testPointsConnection();
+// testPointsConnection();
 
 const map = L.map("map").setView([51.1657, 10.4515], 6);
 
