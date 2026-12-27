@@ -100,9 +100,6 @@ console.log(
     savedRoutes.length
 );
 console.log(
-    savedRoutes
-);
-console.log(
     "Route Länge geladen:",
     savedRoutes[0]
         ? savedRoutes[0].route.length
