@@ -46,8 +46,6 @@ async function testGetPoints() {
             return;
         }
 
-        "Zentrale Punkte:", points);
-
         alert(
             "Supabase: " +
             points.length +
