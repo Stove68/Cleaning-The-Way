@@ -13,6 +13,8 @@ let watchId = null;
 let routePoints = [];
 let routeLine = null;
 
+let currentActionId = null;
+
 let isTracking = false;
 
 let wakeLock = null
@@ -670,7 +672,15 @@ debug(
     "Start gedrückt"
 );
 
-        routePoints = [];
+routePoints = [];
+
+currentActionId = crypto.randomUUID();
+
+localStorage.setItem(
+    "currentActionId",
+    currentActionId
+);
+
 isTracking = true;
         requestWakeLock();
         document.getElementById(
