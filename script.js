@@ -116,11 +116,6 @@ let knownPoints =
     ) || [];
 
 console.log(
-    "knownPoints:",
-    knownPoints.length
-);
-
-console.log(
     "localStorage knownPoints:",
     localStorage.getItem("knownPoints")
 );
