@@ -1031,12 +1031,7 @@ debug(
     "Bekannte Punkte erkannt: " +
     updatedPoints
 );   
-   
-// const segments =
-//     splitRouteIntoSegments(
-//         routePoints
-//     );
-     
+        
 savedRoutes.push({
 
     date:
