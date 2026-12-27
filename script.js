@@ -105,11 +105,6 @@ let knownPoints =
             "knownPoints"
         )
     ) || [];
-
-console.log(
-    "localStorage knownPoints:",
-    localStorage.getItem("knownPoints")
-);
 console.log(
     "Bekannte Punkte geladen:",
     knownPoints.length
