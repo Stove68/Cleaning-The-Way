@@ -23,7 +23,42 @@ async function testPointsConnection() {
     }
 }
 // testPointsConnection();
+// CleaningTheWay: Zentrale Punkte testweise lesen
+async function testGetPoints() {
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "cleaningtheway-points",
+            {
+                body: { action: "get_points" }
+            }
+        );
 
+        if (error) {
+            console.error("Punkteabfrage fehlgeschlagen:", error);
+            alert("Zentrale Punkte konnten nicht geladen werden.");
+            return;
+        }
+
+        const points = data?.points;
+
+        if (!Array.isArray(points)) {
+            alert("Ungültige Antwort der Punkteabfrage.");
+            return;
+        }
+
+        console.log("Zentrale Punkte:", points);
+
+        alert(
+            "Supabase: " +
+            points.length +
+            " zentrale Punkte gefunden."
+        );
+
+    } catch (error) {
+        console.error("Fehler beim Laden:", error);
+        alert("Fehler bei der zentralen Punkteabfrage.");
+    }
+}
 const map = L.map("map").setView([51.1657, 10.4515], 6);
 
 L.tileLayer(
