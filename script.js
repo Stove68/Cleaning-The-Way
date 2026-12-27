@@ -947,14 +947,7 @@ console.log(
 debug(
     "Punkte dieser Sammelaktion: " +
     currentActionPoints.length
-);  
-// const segments =
-//     splitRouteIntoSegments(
-//         routePoints
-//     );
-// status.innerText =
-//     "Segmente erzeugt";
-        
+);         
  debug(
     "Gespeicherte Routen: " +
     savedRoutes.length
