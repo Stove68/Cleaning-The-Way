@@ -410,48 +410,6 @@ console.log(
 
 }
 
-function countMatchingSegments(
-    segmentsA,
-    segmentsB
-) {
-
-let matches = 0;
-
-segmentsA.forEach(
-    (segmentA) => {
-
-        const foundMatch =
-            segmentsB.some(
-                (segmentB) =>
-
-                    isSameSegment(
-                        segmentA,
-                        segmentB
-                    )
-            );
-
-        if (foundMatch) {
-
-            matches++;
-
-            console.log(
-                "Segment erkannt"
-            );
-
-        } else {
-
-            console.log(
-                "Segment nicht erkannt"
-            );
-
-        }
-
-    }
-);
-
-return matches;
-}
-
 function calculateDistance(lat1, lon1, lat2, lon2) {
 
     const R = 6371;
