@@ -149,10 +149,6 @@ async function requestWakeLock() {
                 "screen"
             );
 
-        console.log(
-            "Wake Lock aktiv"
-        );
-
     } catch (err) {
 
         console.log(
