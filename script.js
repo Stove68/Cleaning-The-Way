@@ -1240,21 +1240,11 @@ savedRoutes.push({
     distance:
         routeDistance,
 
-  // segments:
-//     segments,
-
     route:
         [...routePoints]
 
 });
  }
- /*
-console.log(
-    "Segmente:",
-    segments.length
-);
-*/
-// }
 console.log(
     "Punkte vor dem Speichern:",
     knownPoints.length
