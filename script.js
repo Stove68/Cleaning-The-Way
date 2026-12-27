@@ -923,7 +923,10 @@ console.log(
     "Neue Punkte:",
     newPoints
 );
-  
+debug(
+    "Punkte dieser Sammelaktion: " +
+    currentActionPoints.length
+);  
 // const segments =
 //     splitRouteIntoSegments(
 //         routePoints
