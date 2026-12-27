@@ -46,7 +46,7 @@ async function testGetPoints() {
             return;
         }
 
-        console.log("Zentrale Punkte:", points);
+        "Zentrale Punkte:", points);
 
         alert(
             "Supabase: " +
@@ -310,10 +310,6 @@ L.polyline(
 
 renderSavedRoutes();
 
-console.log(
-    "Bekannte Punkte:",
-    knownPoints.length
-);
 function comparePoints(pointsA, pointsB) {
     let matches = 0;
 
