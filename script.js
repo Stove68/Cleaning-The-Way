@@ -356,60 +356,6 @@ function comparePoints(pointsA, pointsB) {
 
     return matches >= 3;
 }
-
-function isSameSegment(
-    segmentA,
-    segmentB
-) {
-
-    if (
-        !segmentA ||
-        !segmentB ||
-        segmentA.length < 2 ||
-        segmentB.length < 2
-    ) {
-        return false;
-    }
-
-    let matches = 0;
-
-    segmentA.forEach(
-        (pointA) => {
-
-            const found =
-                segmentB.some(
-                    (pointB) =>
-
-                        calculateDistance(
-                            pointA[0],
-                            pointA[1],
-                            pointB[0],
-                            pointB[1]
-                        ) < 0.02
-
-                );
-
-            if (found) {
-                matches++;
-            }
-
-        }
-    );
-
-    const matchRatio =
-        matches /
-        segmentA.length;
-console.log(
-    "MatchRatio:",
-    matchRatio
-);
-
-    return (
-        matchRatio >= 0.2
-    );
-
-}
-
 function calculateDistance(lat1, lon1, lat2, lon2) {
 
     const R = 6371;
