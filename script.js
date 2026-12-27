@@ -808,6 +808,8 @@ alert("Stop erreicht");
             getRouteLength(routePoints);
 let updatedPoints = 0;
 let newPoints = 0;
+
+let currentActionPoints = [];
         const updatedPointIds = new Set();
 
         totalDistance += routeDistance;
@@ -844,7 +846,7 @@ if (updatedPointIds.has(existingPoint.id)) {
     }
 
     updatedPointIds.add(existingPoint.id);
-            
+     currentActionPoints.push([lat, lng]);       
             existingPoint.lastCheck =
                 new Date().toISOString();
 
@@ -896,7 +898,10 @@ debug(
 
                 knownPoints.push(newPoint);
 
-                newPoints++;
+currentActionPoints.push([newLat, newLng]);
+
+newPoints++;
+
             }
         );
 
@@ -1202,6 +1207,11 @@ localStorage.setItem(
         knownPoints
     )
 ); 
+        localStorage.setItem(
+    "currentActionPoints",
+    JSON.stringify(currentActionPoints)
+);
+
         renderSavedRoutes();
         renderHistory();
         
