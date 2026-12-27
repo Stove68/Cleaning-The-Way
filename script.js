@@ -1122,7 +1122,7 @@ savedRoutes.push({
         [...routePoints]
 
 });
- }
+
 console.log(
     "Punkte vor dem Speichern:",
     knownPoints.length
