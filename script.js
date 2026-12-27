@@ -831,11 +831,8 @@ console.log(
     "Status:",
     existingPoint.status
 );           
-console.log(
-        "Bekannter Punkt aktualisiert:",
-        existingPoint.cleanCount
-    );
-            updatedPoints++;
+     updatedPoints++;
+            
 debug(
     "Aktualisiert: " +
     updatedPoints
