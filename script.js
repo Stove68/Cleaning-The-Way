@@ -99,12 +99,6 @@ console.log(
     "Gespeicherte Routen:",
     savedRoutes.length
 );
-console.log(
-    "Route Länge geladen:",
-    savedRoutes[0]
-        ? savedRoutes[0].route.length
-        : 0
-);
 let knownPoints =
     JSON.parse(
         localStorage.getItem(
