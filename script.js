@@ -97,12 +97,6 @@ console.log(
     "Gespeicherte Routen:",
     savedRoutes.length
 );
-console.log(
-    "Tour-Zeitstempel gültig:",
-    savedRoutes.map(route =>
-        !Number.isNaN(Date.parse(route.isoDate))
-    )
-);
 let knownPoints =
     JSON.parse(
         localStorage.getItem(
