@@ -309,13 +309,17 @@ if (pointConnectionKey) {
     smoothedPoints[i + 2] || smoothedPoints[i + 1]
 );
 
-L.polyline(
+const savedLine = L.polyline(
     curvePoints,
     {
         color: lineColor,
         weight: 4
     }
 ).addTo(map);
+
+if (lineColor === "green") {
+    // Hier wird später das Tourdaten-Popup angebunden.
+}
 
         }
 
