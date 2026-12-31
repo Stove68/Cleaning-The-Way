@@ -189,27 +189,6 @@ function renderSavedRoutes() {
     
 const drawnConnections = new Set();
     
- const latestTourByConnection = new Map();   
-   // Neueste Tour je exakter GPS-Verbindung ermitteln
-savedRoutes.forEach((tour) => {
-    if (!Array.isArray(tour.route)) return;
-
-    for (let i = 0; i < tour.route.length - 1; i++) {
-        const key = [
-            tour.route[i].join(","),
-            tour.route[i + 1].join(",")
-        ].sort().join("|");
-
-        const previous = latestTourByConnection.get(key);
-
-        if (
-            !previous ||
-            Date.parse(tour.isoDate) > Date.parse(previous.isoDate)
-        ) {
-            latestTourByConnection.set(key, tour);
-        }
-    }
-}); 
     savedRoutes.forEach((savedRoute) => {
 
         if (
