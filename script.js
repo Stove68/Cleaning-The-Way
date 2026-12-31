@@ -245,20 +245,7 @@ const connectionKey = [
 ].sort().join("|");
 
 // Exakt gleiche Verbindung nur einmal zeichnen
-// Neueste Tour für diese Verbindung merken
-const previousTour =
-    latestTourByConnection.get(connectionKey);
 
-if (
-    !previousTour ||
-    new Date(savedRoute.isoDate).getTime() >
-    new Date(previousTour.isoDate).getTime()
-) {
-    latestTourByConnection.set(
-        connectionKey,
-        savedRoute
-    );
-}
 if (drawnConnections.has(connectionKey)) {
     continue;
 }
