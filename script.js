@@ -189,6 +189,8 @@ function renderSavedRoutes() {
     
 const drawnConnections = new Set();
     
+ const latestTourByConnection = new Map();   
+    
     savedRoutes.forEach((savedRoute) => {
 
         if (
