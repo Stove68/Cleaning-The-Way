@@ -877,11 +877,16 @@ savedRoutes.push({
     cleanCount:
         1,
 
-    distance:
+        distance:
         routeDistance,
 
     route:
-        [...routePoints]
+        [...routePoints],
+
+    actionPoints:
+        currentActionPoints.map(
+            point => [...point]
+        )
 
 });
 
