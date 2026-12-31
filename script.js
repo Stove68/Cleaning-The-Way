@@ -324,7 +324,9 @@ const savedLine = L.polyline(
 ).addTo(map);
 
 if (lineColor === "green") {
-    // Hier wird später das Tourdaten-Popup angebunden.
+    savedLine.bindPopup(
+        "✅ Dieser Wegeabschnitt wurde kürzlich gepflegt."
+    );
 }
 
         }
