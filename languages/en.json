@@ -12,6 +12,13 @@
   "profile": "Profile",
   "help": "Help",
   "aboutProject": "About the Developer",
+  "developerText1": "CleaningTheWay grew out of my personal idea of bringing people together to help keep our paths clean and our environment a better place to live.",
+"developerText2": "I developed this application independently and continue working on it in my spare time. There is no company or large development team behind CleaningTheWay.",
+"developerText3": "I welcome feedback, suggestions, and ideas for future improvements. However, please understand that my time and technical resources are limited. This means I cannot implement every suggestion, and some improvements may take time.",
+"developerText4": "My goal is to continue developing CleaningTheWay step by step, while staying true to the original idea.",
+"developerText5": "Thank you for your interest and support!",
+"developerName": "Stove",
+"developerRole": "Creator and Developer of CleaningTheWay",
   "legal": "Legal Information",
   "imprint": "Legal Notice",
   "links": "Links"
