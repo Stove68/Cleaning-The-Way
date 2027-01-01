@@ -1439,3 +1439,19 @@ document.getElementById("backFromProfil")
         document.getElementById("profilPage").style.display = "none";
         document.getElementById("mainPage").style.display = "block";
     });
+// Hilfeseite öffnen
+document.getElementById("hilfeTitel")
+    .addEventListener("click", function () {
+        hideAllPages();
+
+        document.getElementById("menuPanel").style.display = "none";
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("hilfePage").style.display = "block";
+    });
+
+// Zurück zur Hauptseite
+document.getElementById("backFromHilfe")
+    .addEventListener("click", function () {
+        document.getElementById("hilfePage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    });
