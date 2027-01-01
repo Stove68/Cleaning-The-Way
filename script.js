@@ -105,6 +105,18 @@ if (languageSelect) {
         localStorage.setItem("language", currentLanguage);
     });
 }
+function updateLanguage() {
+    const subtitle = document.getElementById("appSubtitle");
+
+    if (subtitle) {
+        subtitle.textContent =
+            currentLanguage === "en"
+                ? "Making clean paths visible"
+                : "Saubere Wege sichtbar machen";
+    }
+}
+
+updateLanguage();
 console.log(
     "Gespeicherte Routen:",
     savedRoutes.length
