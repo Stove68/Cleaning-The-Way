@@ -131,6 +131,15 @@ function updateLanguage() {
                 ? "🔴 Stop"
                 : "🔴 Stopp";
     }
+    const grundideeTitel =
+    document.getElementById("grundideeTitel");
+
+if (grundideeTitel) {
+    grundideeTitel.textContent =
+        currentLanguage === "en"
+            ? "🌱 Core Idea"
+            : "🌱 Grundidee";
+}
 }
 
 updateLanguage();
