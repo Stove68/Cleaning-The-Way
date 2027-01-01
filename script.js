@@ -1169,7 +1169,11 @@ function hideAllPages() {
     
     document.getElementById(
     "hilfePage"
-).style.display = "none";
+    ).style.display = "none";
+    
+    document.getElementById(
+    "eigeneSachePage"
+    ).style.display = "none";
 }
 
 document
@@ -1453,5 +1457,21 @@ document.getElementById("hilfeTitel")
 document.getElementById("backFromHilfe")
     .addEventListener("click", function () {
         document.getElementById("hilfePage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    });
+// Über den Entwickler öffnen
+document.getElementById("eigeneSacheTitel")
+    .addEventListener("click", function () {
+        hideAllPages();
+
+        document.getElementById("menuPanel").style.display = "none";
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("eigeneSachePage").style.display = "block";
+    });
+
+// Zurück zur Hauptseite
+document.getElementById("backFromEigeneSache")
+    .addEventListener("click", function () {
+        document.getElementById("eigeneSachePage").style.display = "none";
         document.getElementById("mainPage").style.display = "block";
     });
