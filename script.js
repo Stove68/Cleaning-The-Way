@@ -195,6 +195,24 @@ menuTranslations.forEach(([id, key, icon]) => {
         element.textContent = icon + translations[key];
     }
 });
+    // Entwicklertexte aus der Sprachdatei übernehmen
+const developerFields = [
+    "developerText1",
+    "developerText2",
+    "developerText3",
+    "developerText4",
+    "developerText5",
+    "developerName",
+    "developerRole"
+];
+
+developerFields.forEach((id) => {
+    const element = document.getElementById(id);
+
+    if (element && translations[id]) {
+        element.textContent = translations[id];
+    }
+});
 }
 
 updateLanguage();
