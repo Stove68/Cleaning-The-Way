@@ -663,7 +663,9 @@ document.getElementById(
 ).disabled = true;
 
         status.innerText =
-            "🟢 Sammelaktion läuft";
+    currentLanguage === "en"
+        ? "🟢 Cleanup in progress"
+        : "🟢 Sammelaktion läuft";
 
         watchId =
             navigator.geolocation.watchPosition(
