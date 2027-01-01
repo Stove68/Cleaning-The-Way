@@ -1419,3 +1419,19 @@ document
 
         }
     );
+// Profilseite öffnen
+document.getElementById("profilTitel")
+    .addEventListener("click", function () {
+        hideAllPages();
+
+        document.getElementById("menuPanel").style.display = "none";
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("profilPage").style.display = "block";
+    });
+
+// Zurück zur Hauptseite
+document.getElementById("backFromProfil")
+    .addEventListener("click", function () {
+        document.getElementById("profilPage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    });
