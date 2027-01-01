@@ -230,6 +230,16 @@ if (backFromEigeneSache && translations.back) {
     backFromEigeneSache.textContent =
         "← " + translations.back;
 }
+    // Gemeinsame Übersetzung der Seitenüberschriften
+document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    const icon = element.dataset.icon || "";
+
+    if (translations[key]) {
+        element.textContent =
+            (icon ? icon + " " : "") + translations[key];
+    }
+});
 }
 
 updateLanguage();
