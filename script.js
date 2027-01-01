@@ -1162,7 +1162,10 @@ function hideAllPages() {
     document.getElementById(
     "farbenPage"
     ).style.display = "none";
-
+    
+    document.getElementById(
+    "profilPage"
+    ).style.display = "none";
 }
 
 document
