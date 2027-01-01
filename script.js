@@ -93,8 +93,33 @@ let savedRoutes =
     JSON.parse(
         localStorage.getItem("savedRoutes")
     ) || [];
-let currentLanguage =
+let currentLanguage = 
     localStorage.getItem("language") || "de";
+let translations = {};
+async function loadTranslations(language) {
+    try {
+        const response = await fetch(
+            "languages/" + language + ".json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Sprachdatei nicht erreichbar");
+        }
+
+        translations = await response.json();
+
+        console.log(
+            "Sprachdatei geladen:",
+            language
+        );
+
+    } catch (error) {
+        console.error(
+            "Fehler beim Laden der Sprachdatei:",
+            error
+        );
+    }
+}
 const languageSelect = document.getElementById("languageSelect");
 
 if (languageSelect) {
