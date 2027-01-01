@@ -93,6 +93,18 @@ let savedRoutes =
     JSON.parse(
         localStorage.getItem("savedRoutes")
     ) || [];
+let currentLanguage =
+    localStorage.getItem("language") || "de";
+const languageSelect = document.getElementById("languageSelect");
+
+if (languageSelect) {
+    languageSelect.value = currentLanguage;
+
+    languageSelect.addEventListener("change", function () {
+        currentLanguage = this.value;
+        localStorage.setItem("language", currentLanguage);
+    });
+}
 console.log(
     "Gespeicherte Routen:",
     savedRoutes.length
