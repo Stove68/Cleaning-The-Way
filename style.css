@@ -160,7 +160,11 @@ section {
 #historiePage,
 #farbenPage,
 #profilPage,
-#hilfePage {
+#hilfePage,
+#eigeneSachePage,
+#rechtlichesPage,
+#impressumPage,
+#linksPage {
     padding: 20px;
     box-sizing: border-box;
     line-height: 1.6;
@@ -173,7 +177,11 @@ section {
 #historiePage p,
 #farbenPage p,
 #profilPage p,
-#hilfePage p {
+#hilfePage p,
+#eigeneSachePage p,
+#rechtlichesPage p,
+#impressumPage p,
+#linksPage p {
     text-align: justify;
     hyphens: auto;
 }
