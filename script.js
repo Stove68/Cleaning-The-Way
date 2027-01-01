@@ -160,6 +160,41 @@ if (grundideeTitel && translations.coreIdea) {
     grundideeTitel.textContent =
         "🌱 " + translations.coreIdea;
 }
+    const regelnTitel =
+    document.getElementById("regelnTitel");
+
+if (regelnTitel && translations.rules) {
+    regelnTitel.textContent =
+        "📜 " + translations.rules;
+}
+    const zielgruppeTitel =
+    document.getElementById("zielgruppeTitel");
+
+if (zielgruppeTitel && translations.targetGroup) {
+    zielgruppeTitel.textContent =
+        "👥 " + translations.targetGroup;
+}
+    // Weitere Menütitel übersetzen
+const menuTranslations = [
+    ["ausruestungTitel", "equipment", "🧰 "],
+    ["historieTitel", "history", "📊 "],
+    ["farbenTitel", "mapColors", "🗺️ "],
+    ["profilTitel", "profile", "👤 "],
+    ["hilfeTitel", "help", "❓ "],
+    ["eigeneSacheTitel", "aboutProject", "💚 "],
+    ["rechtlichesTitel", "legal", "⚖️ "],
+    ["impressumTitel", "imprint", "📜 "],
+    ["linksTitel", "links", "🔗 "]
+
+];
+
+menuTranslations.forEach(([id, key, icon]) => {
+    const element = document.getElementById(id);
+
+    if (element && translations[key]) {
+        element.textContent = icon + translations[key];
+    }
+});
 }
 
 updateLanguage();
