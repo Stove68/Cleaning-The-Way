@@ -142,7 +142,6 @@ function updateLanguage() {
     if (subtitle && translations.subtitle) {
     subtitle.textContent = translations.subtitle;
 }
-    }
 
     if (startButton) {
         startButton.textContent =
