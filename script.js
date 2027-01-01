@@ -766,8 +766,10 @@ if (routeLine) {
 
 alert("Stop erreicht");  
         
-        status.innerText =
-    "Stop bestätigt";
+       status.innerText =
+    currentLanguage === "en"
+        ? "Stop confirmed"
+        : "Stop bestätigt";
         actionCounter++;
         
     status.innerText =
