@@ -1166,6 +1166,10 @@ function hideAllPages() {
     document.getElementById(
     "profilPage"
     ).style.display = "none";
+    
+    document.getElementById(
+    "hilfePage"
+).style.display = "none";
 }
 
 document
