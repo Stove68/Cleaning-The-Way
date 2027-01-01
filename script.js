@@ -1182,6 +1182,10 @@ function hideAllPages() {
     document.getElementById(
     "impressumPage"
     ).style.display = "none";
+
+    document.getElementById(
+    "linksPage"
+    ).style.display = "none";
 }
 
 document
@@ -1513,5 +1517,21 @@ document.getElementById("impressumTitel")
 document.getElementById("backFromImpressum")
     .addEventListener("click", function () {
         document.getElementById("impressumPage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    });
+// Links-Seite öffnen
+document.getElementById("linksTitel")
+    .addEventListener("click", function () {
+        hideAllPages();
+
+        document.getElementById("menuPanel").style.display = "none";
+        document.getElementById("mainPage").style.display = "none";
+        document.getElementById("linksPage").style.display = "block";
+    });
+
+// Zurück zur Hauptseite
+document.getElementById("backFromLinks")
+    .addEventListener("click", function () {
+        document.getElementById("linksPage").style.display = "none";
         document.getElementById("mainPage").style.display = "block";
     });
