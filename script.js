@@ -143,19 +143,16 @@ function updateLanguage() {
     subtitle.textContent = translations.subtitle;
 }
 
-    if (startButton) {
-        startButton.textContent =
-            currentLanguage === "en"
-                ? "🟢 Start"
-                : "🟢 Start";
-    }
+    if (startButton && translations.start) {
+    startButton.textContent =
+        "🟢 " + translations.start;
+}
 
-    if (stopButton) {
-        stopButton.textContent =
-            currentLanguage === "en"
-                ? "🔴 Stop"
-                : "🔴 Stopp";
-    }
+   if (stopButton && translations.stop) {
+    stopButton.textContent =
+        "🔴 " + translations.stop;
+}
+    
     const grundideeTitel =
     document.getElementById("grundideeTitel");
 
