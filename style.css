@@ -89,6 +89,19 @@ section {
 
     padding: 8px;
 }
+#languageSelect {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+
+    font-size: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    width: 55px;
+    padding: 4px;
+}
 #menuPanel {
 
     display: none;
