@@ -143,6 +143,20 @@ if (grundideeTitel) {
 }
 
 updateLanguage();
+// Test: Deutsche Sprachdatei laden
+fetch("languages/de.json")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Sprachdatei nicht erreichbar");
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log("Deutsche Sprachdatei geladen:", data.subtitle);
+    })
+    .catch(error => {
+        console.error("Sprachdatei-Test:", error.message);
+    });
 console.log(
     "Gespeicherte Routen:",
     savedRoutes.length
