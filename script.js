@@ -108,12 +108,28 @@ if (languageSelect) {
 }
 function updateLanguage() {
     const subtitle = document.getElementById("appSubtitle");
+    const startButton = document.getElementById("startBtn");
+    const stopButton = document.getElementById("stopBtn");
 
     if (subtitle) {
         subtitle.textContent =
             currentLanguage === "en"
                 ? "Making clean paths visible"
                 : "Saubere Wege sichtbar machen";
+    }
+
+    if (startButton) {
+        startButton.textContent =
+            currentLanguage === "en"
+                ? "🟢 Start"
+                : "🟢 Start";
+    }
+
+    if (stopButton) {
+        stopButton.textContent =
+            currentLanguage === "en"
+                ? "🔴 Stop"
+                : "🔴 Stopp";
     }
 }
 
