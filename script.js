@@ -107,7 +107,9 @@ async function loadTranslations(language) {
         }
 
         translations = await response.json();
-
+if (language === currentLanguage) {
+    updateLanguage();
+}
         console.log(
             "Sprachdatei geladen:",
             language
@@ -137,11 +139,9 @@ function updateLanguage() {
     const startButton = document.getElementById("startBtn");
     const stopButton = document.getElementById("stopBtn");
 
-    if (subtitle) {
-        subtitle.textContent =
-            currentLanguage === "en"
-                ? "Making clean paths visible"
-                : "Saubere Wege sichtbar machen";
+    if (subtitle && translations.subtitle) {
+    subtitle.textContent = translations.subtitle;
+}
     }
 
     if (startButton) {
