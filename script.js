@@ -103,6 +103,7 @@ if (languageSelect) {
     languageSelect.addEventListener("change", function () {
         currentLanguage = this.value;
         localStorage.setItem("language", currentLanguage);
+        updateLanguage();
     });
 }
 function updateLanguage() {
