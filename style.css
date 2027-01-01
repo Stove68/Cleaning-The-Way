@@ -152,3 +152,28 @@ section {
 #stopBtn {
     pointer-events: auto;
 }
+/* Einheitliche Gestaltung der Informationsseiten */
+#grundideePage,
+#regelnPage,
+#zielgruppePage,
+#ausruestungPage,
+#historiePage,
+#farbenPage,
+#profilPage,
+#hilfePage {
+    padding: 20px;
+    box-sizing: border-box;
+    line-height: 1.6;
+}
+
+#grundideePage p,
+#regelnPage p,
+#zielgruppePage p,
+#ausruestungPage p,
+#historiePage p,
+#farbenPage p,
+#profilPage p,
+#hilfePage p {
+    text-align: justify;
+    hyphens: auto;
+}
