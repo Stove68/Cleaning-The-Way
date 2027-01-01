@@ -144,7 +144,7 @@ if (grundideeTitel) {
 
 updateLanguage();
 // Test: Deutsche Sprachdatei laden
-fetch("languages/de.json")
+fetch("languages/en.json")
     .then(response => {
         if (!response.ok) {
             throw new Error("Sprachdatei nicht erreichbar");
