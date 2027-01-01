@@ -169,6 +169,7 @@ if (grundideeTitel) {
 }
 
 updateLanguage();
+loadTranslations(currentLanguage);
 
 console.log(
     "Gespeicherte Routen:",
