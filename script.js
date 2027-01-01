@@ -160,11 +160,9 @@ function updateLanguage() {
     const grundideeTitel =
     document.getElementById("grundideeTitel");
 
-if (grundideeTitel) {
+if (grundideeTitel && translations.coreIdea) {
     grundideeTitel.textContent =
-        currentLanguage === "en"
-            ? "🌱 Core Idea"
-            : "🌱 Grundidee";
+        "🌱 " + translations.coreIdea;
 }
 }
 
