@@ -213,23 +213,7 @@ developerFields.forEach((id) => {
         element.textContent = translations[id];
     }
 });
-    // Überschrift der Entwicklerseite
-const developerPageTitle =
-    document.getElementById("developerPageTitle");
-
-if (developerPageTitle && translations.aboutProject) {
-    developerPageTitle.textContent =
-        "🌿 " + translations.aboutProject;
-}
-
-// Zurück-Button der Entwicklerseite
-const backFromEigeneSache =
-    document.getElementById("backFromEigeneSache");
-
-if (backFromEigeneSache && translations.back) {
-    backFromEigeneSache.textContent =
-        "← " + translations.back;
-}
+   
     // Gemeinsame Übersetzung der Seitenüberschriften
 document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
